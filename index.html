@@ -251,6 +251,7 @@
       <nav class="hidden lg:flex items-center gap-1 bg-slate-100/80 p-1 rounded-2xl">
         <button data-nav="home" onclick="navigate('home')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition">Trang chủ</button>
         <button data-nav="topics" onclick="navigate('topics')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition">16 Chủ đề</button>
+        <button data-nav="wordplus" onclick="navigate('wordplus')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition">🧩 Lời Văn+</button>
         <button data-nav="midterm" onclick="navigate('midterm')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition">⭐ Thi Giữa Kì</button>
         <button data-nav="exam" onclick="navigate('exam')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition">Luyện thi</button>
         <button data-nav="games" onclick="navigate('games')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition">Trò chơi & Tư duy</button>
@@ -278,6 +279,7 @@
     <div class="lg:hidden flex overflow-x-auto gap-1.5 px-3 pb-2.5 no-scrollbar">
       <button data-nav="home" onclick="navigate('home')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition">🏠 Trang chủ</button>
       <button data-nav="topics" onclick="navigate('topics')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition">📚 16 Chủ đề</button>
+      <button data-nav="wordplus" onclick="navigate('wordplus')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition">🧩 Lời Văn+</button>
       <button data-nav="midterm" onclick="navigate('midterm')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition">⭐ Thi Giữa Kì</button>
       <button data-nav="exam" onclick="navigate('exam')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition">📝 Luyện thi</button>
       <button data-nav="games" onclick="navigate('games')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition">🎮 Trò chơi</button>
@@ -1273,6 +1275,7 @@
       orchardBest: 0,
       boatBestTime: null,
       midtermHistory: [], // [{ id, term, examTitle, date, score, p1Score, p2Score, durationSec }]
+      wordPlusStats: { correct: 0, total: 0, streak: 0, bestStreak: 0 }
     };
 
     let state = loadState();
@@ -1454,6 +1457,7 @@
       if (currentView === 'home') root.innerHTML = renderHome();
       else if (currentView === 'topics') root.innerHTML = renderTopicsList();
       else if (currentView === 'topic-detail') root.innerHTML = renderTopicDetail();
+      else if (currentView === 'wordplus') root.innerHTML = renderWordPlus();
       else if (currentView === 'midterm') root.innerHTML = renderMidtermHub();
       else if (currentView === 'midterm-run') root.innerHTML = renderMidtermRun();
       else if (currentView === 'midterm-result') root.innerHTML = renderMidtermResult();
@@ -1526,6 +1530,14 @@
               <div>
                 <div class="font-extrabold text-base">Thi Giữa Kì 2 (GK2)</div>
                 <div class="text-xs text-purple-50 mt-0.5">4 đề chuẩn 2 phần + La Mã, Chu vi/DT</div>
+              </div>
+            </button>
+            <button onclick="navigate('wordplus')" class="bg-gradient-to-br from-amber-500 to-orange-500 text-white rounded-3xl p-5 card-shadow hover:brightness-105 text-left flex items-center gap-4 transition btn-press relative overflow-hidden">
+              <span class="absolute top-2.5 right-3 bg-white text-orange-600 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-sm">Mới!</span>
+              <div class="w-12 h-12 rounded-2xl bg-white/20 text-2xl flex items-center justify-center">🧩</div>
+              <div>
+                <div class="font-extrabold text-base">Toán Lời Văn Nhiều Bước</div>
+                <div class="text-xs text-amber-50 mt-0.5">12 bài chọn lọc, máy sinh đề & phiếu A4</div>
               </div>
             </button>
             <button onclick="switchGameTab('orchard'); navigate('games')" class="bg-gradient-to-br from-emerald-500 to-teal-500 text-white rounded-3xl p-5 card-shadow hover:brightness-105 text-left flex items-center gap-4 transition btn-press">
@@ -2992,7 +3004,8 @@
               <button onclick="btState.type=2; btState.q=null; initBackwardDOM()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold ${btState.type===2?'bg-exam text-white':'bg-slate-100 text-slate-600'}">2 người cho qua cho lại</button>
               <button onclick="btState.type=1; btState.q=null; initBackwardDOM()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold ${btState.type===1?'bg-exam text-white':'bg-slate-100 text-slate-600'}">1 người (Chuỗi phép tính)</button>
             </div>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="navigate('wordplus')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100">🧩 Lời Văn Nhiều Bước →</button>
               <button onclick="btState.mode=btState.mode==='guided'?'quiz':'guided'; initBackwardDOM()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">${btState.mode==='guided'?'Chuyển sang: Thử thách nhanh':'Chuyển sang: Hướng dẫn từng bước'}</button>
               <button onclick="btState.q=null; initBackwardDOM()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-primary text-white">Bài mới →</button>
             </div>
@@ -3238,604 +3251,629 @@
     }
 
     // =========================================================================
-    // 7B. MIDTERM EXAMS MODULE (GK1 & GK2 - Vietnamese Primary Standard)
+    // 7C. MULTI-STEP WORD PROBLEMS MODULE (🧩 Lời Văn+)
     // =========================================================================
-    let midtermTerm = 'gk1';
-    let midtermSubTab = 'exams'; // 'exams' | 'syllabus' | 'mini'
-    let mtSession = null;
-    let mtTimer = null;
-    let mtPaused = false;
-    let mtReviewFilter = 'all';
+    let wpTab = 'curated'; // 'curated' | 'gen' | 'worksheet'
+    let wpFilter = 'all';
+    let wpGenCfg = { type: 'mix', level: 'medium', mode: 'steps' };
+    let wpCurrent = null;
+    let wpShowHint = false;
+    let wpAnswerState = null; // { ok, feedback, stepChecks }
+    let wpSelectedMcq = null;
+    let wpWorksheet = { count: 4, type: 'mix', level: 'medium', showKey: true, items: [] };
 
-    const MT_SYLLABUS = {
-      gk1: {
-        title: 'Đề cương ôn tập Giữa Học Kì 1 (GK1)',
-        scope: 'Phạm vi: Chủ đề 1 – Chủ đề 3 (mở rộng đầu Chủ đề 4)',
-        items: [
-          'Số đến 1 000 & so sánh; cộng, trừ có nhớ trong phạm vi 1 000.',
-          'Bảng nhân, bảng chia 2 đến 9; tìm thừa số, số bị chia, số chia chưa biết.',
-          'Một phần mấy (1/2 → 1/9) qua hình minh họa trực quan.',
-          'Điểm ở giữa, trung điểm đoạn thẳng; hình tròn (tâm, bán kính, đường kính).',
-          'Góc vuông / không vuông; tam giác, tứ giác, hình chữ nhật, hình vuông; khối lập phương & khối hộp chữ nhật.',
-          'Giải toán có lời văn: gấp/giảm một số, nhiều hơn/ít hơn, bài toán tính ngược đơn giản.'
+    const WP_CURATED = [
+      {
+        id: 'wp1', cat: 'surplus', tag: 'Dạng gốc • Thừa → Cộng → Chia',
+        title: 'Bài 1: Ngôi sao của Lan',
+        prompt: 'Lan có 105 hộp để đựng ngôi sao. Nếu mỗi hộp đựng 8 ngôi sao thì còn thừa 5 ngôi sao. Tất cả số ngôi sao đó Lan đem chia đều cho các bạn, mỗi bạn được 5 ngôi sao. Hỏi Lan có bao nhiêu bạn?',
+        diagram: { boxes: 105, perBox: 8, delta: 5, deltaSign: '+', total: 845, divisor: 5, ans: 169, unit: 'bạn' },
+        steps: [
+          { label: 'Số ngôi sao trong 105 hộp là:', expr: '105 × 8', ans: 840, unit: 'ngôi sao' },
+          { label: 'Tổng số ngôi sao Lan có là:', expr: '840 + 5', ans: 845, unit: 'ngôi sao' },
+          { label: 'Số bạn được Lan chia ngôi sao là:', expr: '845 : 5', ans: 169, unit: 'bạn' }
         ],
-        mistakes: [
-          'Nhầm đường kính bằng bán kính (phải nhớ: Đường kính = 2 × Bán kính).',
-          'Quên đổi thứ tự phép tính hoặc nhớ nhầm khi cộng/trừ số có 3 chữ số.',
-          'Nhầm lẫn khi tìm số bị trừ và số trừ.',
-          'Làm ngược dấu trong bài toán cho – nhận từ cuối lên.'
-        ]
+        answerText: '169 bạn'
       },
-      gk2: {
-        title: 'Đề cương ôn tập Giữa Học Kì 2 (GK2)',
-        scope: 'Phạm vi: Chủ đề 8 – Chủ đề 10 (mở rộng Số La Mã & Chu vi/Diện tích)',
-        items: [
-          'Các số đến 10 000: đọc, viết, cấu tạo, so sánh, làm tròn đến hàng chục/trăm/nghìn.',
-          'Chữ số La Mã từ I đến XX.',
-          'Cộng, trừ, nhân, chia trong phạm vi 10 000 (kể cả phép chia có dư với 0 ≤ r < số chia).',
-          'Tính giá trị biểu thức theo thứ tự: ngoặc trước → nhân/chia trước → cộng/trừ sau.',
-          'Chu vi hình tam giác, tứ giác, hình chữ nhật, hình vuông; diện tích hình chữ nhật, hình vuông (cm²).',
-          'Đổi đơn vị đo: mm, cm, dm, m, km; g, kg; ml, l.',
-          'Giải toán bằng 2 bước tính, rút về đơn vị, bài toán nâng cao tính ngược từ cuối lên.'
+      {
+        id: 'wp2', cat: 'surplus', tag: 'Thừa → Cộng → Chia',
+        title: 'Bài 2: Túi kẹo của mẹ',
+        prompt: 'Mẹ có 112 túi kẹo. Nếu mỗi túi đựng 6 viên kẹo thì còn thừa 4 viên kẹo. Mẹ đem tất cả số kẹo đó chia đều cho các em nhỏ, mỗi em được 4 viên kẹo. Hỏi có bao nhiêu em nhỏ được nhận kẹo?',
+        diagram: { boxes: 112, perBox: 6, delta: 4, deltaSign: '+', total: 676, divisor: 4, ans: 169, unit: 'em' },
+        steps: [
+          { label: 'Số viên kẹo trong 112 túi là:', expr: '112 × 6', ans: 672, unit: 'viên kẹo' },
+          { label: 'Tổng số viên kẹo mẹ có là:', expr: '672 + 4', ans: 676, unit: 'viên kẹo' },
+          { label: 'Số em nhỏ được nhận kẹo là:', expr: '676 : 4', ans: 169, unit: 'em' }
         ],
-        mistakes: [
-          'Trong phép chia có dư, quên kiểm tra điều kiện: Số dư luôn nhỏ hơn số chia.',
-          'Nhầm đơn vị Chu vi (cm) với đơn vị Diện tích (cm²).',
-          'Thực hiện cộng/trừ trước nhân/chia khi biểu thức không có ngoặc.',
-          'Quên đổi về cùng đơn vị đo trước khi tính chu vi/diện tích.'
-        ]
+        answerText: '169 em'
+      },
+      {
+        id: 'wp3', cat: 'surplus', tag: 'Thừa → Cộng → Chia',
+        title: 'Bài 3: Thùng sách thư viện',
+        prompt: 'Thư viện có 124 thùng sách. Nếu mỗi thùng xếp 7 quyển thì còn thừa 2 quyển. Cô thủ thư đem toàn bộ số sách đó xếp đều vào các ngăn tủ, mỗi ngăn 6 quyển sách. Hỏi cần bao nhiêu ngăn tủ?',
+        diagram: { boxes: 124, perBox: 7, delta: 2, deltaSign: '+', total: 870, divisor: 6, ans: 145, unit: 'ngăn' },
+        steps: [
+          { label: 'Số quyển sách trong 124 thùng là:', expr: '124 × 7', ans: 868, unit: 'quyển' },
+          { label: 'Tổng số quyển sách có là:', expr: '868 + 2', ans: 870, unit: 'quyển' },
+          { label: 'Số ngăn tủ cần dùng là:', expr: '870 : 6', ans: 145, unit: 'ngăn' }
+        ],
+        answerText: '145 ngăn'
+      },
+      {
+        id: 'wp4', cat: 'surplus', tag: 'Thừa → Cộng → Chia',
+        title: 'Bài 4: Sọt cam của bác nông dân',
+        prompt: 'Bác nông dân có 108 sọt cam. Nếu mỗi sọt đựng 9 quả thì còn thừa 6 quả cam. Bác đem tất cả số cam đó đóng vào các túi, mỗi túi 6 quả cam. Hỏi bác đóng được bao nhiêu túi cam?',
+        diagram: { boxes: 108, perBox: 9, delta: 6, deltaSign: '+', total: 978, divisor: 6, ans: 163, unit: 'túi' },
+        steps: [
+          { label: 'Số quả cam trong 108 sọt là:', expr: '108 × 9', ans: 972, unit: 'quả' },
+          { label: 'Tổng số quả cam có là:', expr: '972 + 6', ans: 978, unit: 'quả' },
+          { label: 'Số túi cam bác đóng được là:', expr: '978 : 6', ans: 163, unit: 'túi' }
+        ],
+        answerText: '163 túi'
+      },
+      {
+        id: 'wp5', cat: 'surplus', tag: 'Thừa → Cộng → Chia',
+        title: 'Bài 5: Giỏ hoa giấy Tổ Một',
+        prompt: 'Tổ Một có 115 giỏ đựng hoa giấy. Nếu mỗi giỏ xếp 6 bông hoa thì còn thừa 3 bông hoa. Các bạn đem tất cả số hoa đó cắm đều vào các lọ, mỗi lọ 3 bông hoa. Hỏi cắm được tất cả bao nhiêu lọ hoa?',
+        diagram: { boxes: 115, perBox: 6, delta: 3, deltaSign: '+', total: 693, divisor: 3, ans: 231, unit: 'lọ' },
+        steps: [
+          { label: 'Số bông hoa trong 115 giỏ là:', expr: '115 × 6', ans: 690, unit: 'bông hoa' },
+          { label: 'Tổng số bông hoa có là:', expr: '690 + 3', ans: 693, unit: 'bông hoa' },
+          { label: 'Số lọ hoa cắm được là:', expr: '693 : 3', ans: 231, unit: 'lọ' }
+        ],
+        answerText: '231 lọ'
+      },
+      {
+        id: 'wp6', cat: 'surplus', tag: 'Thừa → Cộng → Chia',
+        title: 'Bài 6: Hộp bi của Minh',
+        prompt: 'Minh có 134 hộp bi. Nếu mỗi hộp đựng 5 viên bi thì còn thừa 2 viên bi. Minh đem tất cả số bi chia đều cho các bạn, mỗi bạn được 6 viên bi. Hỏi có bao nhiêu bạn nhận được bi?',
+        diagram: { boxes: 134, perBox: 5, delta: 2, deltaSign: '+', total: 672, divisor: 6, ans: 112, unit: 'bạn' },
+        steps: [
+          { label: 'Số viên bi trong 134 hộp là:', expr: '134 × 5', ans: 670, unit: 'viên bi' },
+          { label: 'Tổng số viên bi Minh có là:', expr: '670 + 2', ans: 672, unit: 'viên bi' },
+          { label: 'Số bạn nhận được bi là:', expr: '672 : 6', ans: 112, unit: 'bạn' }
+        ],
+        answerText: '112 bạn'
+      },
+      {
+        id: 'wp7', cat: 'shortage', tag: 'Thiếu → Trừ → Chia',
+        title: 'Bài 7: Khay bánh của cô Hà',
+        prompt: 'Cô Hà có 120 khay bánh. Nếu xếp mỗi khay 8 cái bánh thì còn thiếu 6 cái bánh mới đầy. Cô đem toàn bộ số bánh thực có xếp vào các hộp, mỗi hộp 6 cái bánh. Hỏi cô xếp được bao nhiêu hộp bánh?',
+        diagram: { boxes: 120, perBox: 8, delta: 6, deltaSign: '−', total: 954, divisor: 6, ans: 159, unit: 'hộp' },
+        steps: [
+          { label: 'Nếu đầy đủ 120 khay thì có số bánh là:', expr: '120 × 8', ans: 960, unit: 'cái bánh' },
+          { label: 'Số bánh thực có là:', expr: '960 − 6', ans: 954, unit: 'cái bánh' },
+          { label: 'Số hộp bánh cô xếp được là:', expr: '954 : 6', ans: 159, unit: 'hộp' }
+        ],
+        answerText: '159 hộp'
+      },
+      {
+        id: 'wp8', cat: 'shortage', tag: 'Thiếu → Trừ → Chia',
+        title: 'Bài 8: Ống bút chì cửa hàng',
+        prompt: 'Cửa hàng có 104 ống đựng bút chì. Nếu xếp mỗi ống 9 cái bút thì còn thiếu 5 cái bút. Cô bán hàng đem tất cả số bút thực có bó lại, mỗi bó 7 cái bút. Hỏi bó được bao nhiêu bó bút chì?',
+        diagram: { boxes: 104, perBox: 9, delta: 5, deltaSign: '−', total: 931, divisor: 7, ans: 133, unit: 'bó' },
+        steps: [
+          { label: 'Nếu đầy đủ 104 ống thì có số bút là:', expr: '104 × 9', ans: 936, unit: 'cái bút' },
+          { label: 'Số bút thực có là:', expr: '936 − 5', ans: 931, unit: 'cái bút' },
+          { label: 'Số bó bút chì bó được là:', expr: '931 : 7', ans: 133, unit: 'bó' }
+        ],
+        answerText: '133 bó'
+      },
+      {
+        id: 'wp9', cat: 'shortage', tag: 'Thiếu → Trừ → Chia',
+        title: 'Bài 9: Xếp ghế sân trường',
+        prompt: 'Trường học có 110 hàng ghế. Nếu xếp mỗi hàng 8 ghế thì thiếu 4 ghế mới đủ. Nếu xếp lại mỗi hàng 6 ghế thì xếp được bao nhiêu hàng?',
+        diagram: { boxes: 110, perBox: 8, delta: 4, deltaSign: '−', total: 876, divisor: 6, ans: 146, unit: 'hàng' },
+        steps: [
+          { label: 'Nếu đủ 110 hàng thì cần số ghế là:', expr: '110 × 8', ans: 880, unit: 'ghế' },
+          { label: 'Số ghế thực có là:', expr: '880 − 4', ans: 876, unit: 'ghế' },
+          { label: 'Nếu xếp mỗi hàng 6 ghế thì được số hàng là:', expr: '876 : 6', ans: 146, unit: 'hàng' }
+        ],
+        answerText: '146 hàng'
+      },
+      {
+        id: 'wp10', cat: 'advanced', tag: 'Nâng cao • Tìm số mỗi phần',
+        title: 'Bài 10: Hộp bút sáp của An',
+        prompt: 'An có 96 hộp bút sáp. Nếu mỗi hộp đựng 7 cây bút thì còn thừa 3 cây bút. An chia đều tất cả số bút đó cho 5 lớp học. Hỏi mỗi lớp nhận được bao nhiêu cây bút?',
+        diagram: { boxes: 96, perBox: 7, delta: 3, deltaSign: '+', total: 675, divisor: 5, ans: 135, unit: 'cây bút' },
+        steps: [
+          { label: 'Số cây bút trong 96 hộp là:', expr: '96 × 7', ans: 672, unit: 'cây bút' },
+          { label: 'Tổng số cây bút An có là:', expr: '672 + 3', ans: 675, unit: 'cây bút' },
+          { label: 'Mỗi lớp nhận được số cây bút là:', expr: '675 : 5', ans: 135, unit: 'cây bút' }
+        ],
+        answerText: '135 cây bút'
+      },
+      {
+        id: 'wp11', cat: 'advanced', tag: 'Nâng cao • Chia có dư',
+        title: 'Bài 11: Khay trứng bác Tâm',
+        prompt: 'Bác Tâm có 118 khay trứng. Nếu mỗi khay đựng 6 quả thì còn thừa 5 quả trứng. Bác xếp tất cả số trứng đó vào các túi, mỗi túi 8 quả trứng. Hỏi bác xếp được nhiều nhất bao nhiêu túi và còn thừa mấy quả trứng?',
+        diagram: { boxes: 118, perBox: 6, delta: 5, deltaSign: '+', total: 713, divisor: 8, ans: '89 dư 1', unit: 'túi' },
+        steps: [
+          { label: 'Số quả trứng trong 118 khay là:', expr: '118 × 6', ans: 708, unit: 'quả' },
+          { label: 'Tổng số quả trứng bác Tâm có là:', expr: '708 + 5', ans: 713, unit: 'quả' },
+          { label: 'Thực hiện chia 713 : 8:', expr: '713 : 8', ans: 89, rem: 1, unit: 'túi' }
+        ],
+        answerText: '89 túi dư 1 quả trứng'
+      },
+      {
+        id: 'wp12', cat: 'advanced', tag: 'Nâng cao • Giữ lại rồi chia',
+        title: 'Bài 12: Hộp thẻ hình của Mai',
+        prompt: 'Mai có 102 hộp thẻ hình. Nếu mỗi hộp có 6 thẻ thì thừa 6 thẻ. Mai giữ lại 18 thẻ cho mình rồi chia đều số thẻ còn lại cho các bạn, mỗi bạn 5 thẻ. Hỏi có bao nhiêu bạn được nhận thẻ?',
+        diagram: { boxes: 102, perBox: 6, delta: 6, deltaSign: '+', total: 618, keep: 18, afterKeep: 600, divisor: 5, ans: 120, unit: 'bạn' },
+        steps: [
+          { label: 'Số thẻ trong 102 hộp là:', expr: '102 × 6', ans: 612, unit: 'thẻ' },
+          { label: 'Tổng số thẻ Mai có là:', expr: '612 + 6', ans: 618, unit: 'thẻ' },
+          { label: 'Số thẻ còn lại sau khi giữ lại là:', expr: '618 − 18', ans: 600, unit: 'thẻ' },
+          { label: 'Số bạn được nhận thẻ là:', expr: '600 : 5', ans: 120, unit: 'bạn' }
+        ],
+        answerText: '120 bạn'
       }
-    };
+    ];
 
-    const MT_PRESETS = {
-      gk1: [
-        { id: 'gk1_1', title: 'Đề GK1 – Số 1', sub: 'Cơ bản • Bám sát SGK', mins: 35, level: 1 },
-        { id: 'gk1_2', title: 'Đề GK1 – Số 2', sub: 'Chuẩn trường học • Toàn diện', mins: 35, level: 2 },
-        { id: 'gk1_3', title: 'Đề GK1 – Số 3', sub: 'Khá • Giàu hình SVG & Hình học', mins: 40, level: 2 },
-        { id: 'gk1_4', title: 'Đề GK1 – Số 4', sub: 'Chinh phục Điểm 10 • Nâng cao', mins: 40, level: 3 }
-      ],
-      gk2: [
-        { id: 'gk2_1', title: 'Đề GK2 – Số 1', sub: 'Cơ bản • Bám sát SGK', mins: 40, level: 1 },
-        { id: 'gk2_2', title: 'Đề GK2 – Số 2', sub: 'Chuẩn trường học • Toàn diện', mins: 40, level: 2 },
-        { id: 'gk2_3', title: 'Đề GK2 – Số 3', sub: 'Khá • Hình ghép, Chu vi/DT & Dư', mins: 40, level: 2 },
-        { id: 'gk2_4', title: 'Đề GK2 – Số 4', sub: 'Chinh phục Điểm 10 • Nâng cao', mins: 40, level: 3 }
-      ]
-    };
+    function wpFlowSVG(d) {
+      if (!d) return '';
+      const hasKeep = d.keep && d.keep > 0;
+      return `<svg width="100%" viewBox="0 0 ${hasKeep ? 580 : 470} 86" class="max-w-full mx-auto bg-blue-50/70 border border-blue-200 rounded-2xl">
+        <rect x="10" y="18" width="110" height="48" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+        <text x="65" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">Số hộp × Mỗi hộp</text>
+        <text x="65" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#1E293B">${d.boxes} × ${d.perBox}</text>
 
-    function stackedMathHTML(a, b, op) {
-      return `<div class="inline-block font-mono text-base bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-right leading-snug">
-        <div>&nbsp;&nbsp;${fmt(a)}</div>
-        <div class="border-b-2 border-slate-800 pb-0.5">${op}&nbsp;${fmt(b)}</div>
-        <div class="font-extrabold text-primary pt-0.5">${fmt(op==='+'?a+b:op==='−'?a-b:a*b)}</div>
-      </div>`;
-    }
+        <text x="136" y="47" text-anchor="middle" font-size="18" font-weight="800" fill="${d.deltaSign==='+'?'#10B981':'#EF4444'}">${d.deltaSign}</text>
+        <rect x="150" y="24" width="52" height="36" rx="10" fill="${d.deltaSign==='+'?'#ECFDF5':'#FEF2F2'}" stroke="${d.deltaSign==='+'?'#10B981':'#EF4444'}" stroke-width="2"/>
+        <text x="176" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#1E293B">${d.delta}</text>
 
-    function backwardArrowSVG(x, y, finalVal, startVal, askA = true) {
-      const topLabel = askA ? `? → −${x} → +${y} → ${finalVal}` : `? → +${x} → −${y} → ${finalVal}`;
-      const botLabel = askA ? `${finalVal} → −${y} → +${x} → ${startVal}` : `${finalVal} → +${y} → −${x} → ${startVal}`;
-      return `<svg width="340" height="86" viewBox="0 0 340 86" class="mx-auto max-w-full bg-blue-50/70 border border-blue-200 rounded-xl">
-        <text x="14" y="24" font-size="11" font-weight="700" fill="#2563EB">Chiều xuôi:</text>
-        <text x="95" y="24" font-size="12" font-weight="700" fill="#1E293B">${topLabel}</text>
-        <line x1="14" y1="40" x2="326" y2="40" stroke="#BFDBFE" stroke-width="1.5" stroke-dasharray="4,3"/>
-        <text x="14" y="64" font-size="11" font-weight="700" fill="#6D28D9">Tính ngược:</text>
-        <text x="95" y="64" font-size="12" font-weight="800" fill="#5B21B6">${botLabel}</text>
+        <text x="218" y="47" text-anchor="middle" font-size="16" font-weight="800" fill="#2563EB">→</text>
+        <rect x="232" y="18" width="84" height="48" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+        <text x="274" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">Tổng số</text>
+        <text x="274" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#1E3A8A">${d.total !== undefined ? '?' : '?'}</text>
+
+        ${hasKeep ? `
+          <text x="331" y="47" text-anchor="middle" font-size="16" font-weight="800" fill="#F59E0B">→</text>
+          <rect x="344" y="18" width="88" height="48" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+          <text x="388" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">Giữ lại</text>
+          <text x="388" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#92400E">− ${d.keep}</text>
+          <text x="448" y="47" text-anchor="middle" font-size="16" font-weight="800" fill="#6D28D9">→</text>
+          <rect x="462" y="18" width="106" height="48" rx="12" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+          <text x="515" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#5B21B6">Chia ${d.divisor}</text>
+          <text x="515" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#4C1D95">Kết quả: ?</text>
+        ` : `
+          <text x="332" y="47" text-anchor="middle" font-size="16" font-weight="800" fill="#6D28D9">→</text>
+          <rect x="348" y="18" width="110" height="48" rx="12" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+          <text x="403" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#5B21B6">Chia mỗi phần ${d.divisor}</text>
+          <text x="403" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#4C1D95">Kết quả: ?</text>
+        `}
       </svg>`;
     }
 
-    function buildMidtermExam(term, preset) {
-      const isGK1 = term === 'gk1';
-      const p1Topics = isGK1 ? [1, 2, 3, 2, 3, 1, 2, 3] : [8, 9, 10, 8, 9, 10, 8, 9];
-      const part1 = p1Topics.map((tid, i) => {
-        let q = generateQuestion(tid);
-        if (q.type === 'input') {
-          q = {
-            ...q,
-            type: 'mcq',
-            options: makeOptions(q.answer, [Number(q.answer)+2, Math.max(0, Number(q.answer)-2), Number(q.answer)+10])
-          };
-        }
-        return {
-          ...q,
-          part: 1,
-          pts: 0.5,
-          label: `Câu ${i + 1}`,
-          level: i < 3 ? 'Mức 1' : i < 6 ? 'Mức 2' : 'Mức 3'
-        };
-      });
-
-      // Part II (6.0 points total)
-      const aAdd = isGK1 ? rand(235, 548) : rand(1425, 4820);
-      const bAdd = isGK1 ? rand(146, 389) : rand(1235, 3680);
-      const aSub = isGK1 ? rand(520, 945) : rand(5420, 9680);
-      const bSub = isGK1 ? rand(178, 369) : rand(1640, 3850);
-      const aMul = isGK1 ? rand(24, 86) : rand(1024, 2145);
-      const bMul = isGK1 ? rand(3, 6) : rand(2, 4);
-      const divB = rand(3, 7);
-      const divQ = isGK1 ? rand(5, 14) : rand(102, 240);
-      const divR = rand(1, divB - 1);
-      const divA = divB * divQ + divR;
-
-      const cmpA = isGK1 ? rand(300, 700) : rand(2400, 7800);
-      const cmpB = cmpA + pick([-100, 0, 120]);
-      const cmpAns = cmpA > cmpB ? '>' : cmpA < cmpB ? '<' : '=';
-
-      const exprA = isGK1 ? rand(20, 80) : rand(120, 420);
-      const exprB = rand(3, 9);
-      const exprC = rand(2, 6);
-      const exprAns = exprA + exprB * exprC;
-
-      const rectL = rand(6, 15);
-      const rectW = rand(3, rectL - 1);
-      const geoAskArea = !isGK1;
-      const geoAns = geoAskArea ? rectL * rectW : (rectL + rectW) * 2;
-      const geoUnit = geoAskArea ? 'cm²' : 'cm';
-
-      const bx = rand(2, 7);
-      let by = rand(2, 7);
-      while (by === bx) by = rand(2, 7);
-      const bk = rand(12, 28);
-      const backAns = bk + bx - by;
-
-      const part2 = [
-        {
-          id: 'p2_calc',
-          part: 2,
-          pts: 2.0,
-          label: 'Bài 1: Đặt tính rồi tính',
-          kind: 'stacked4',
-          level: 'Mức 1',
-          prompt: 'Đặt tính rồi tính (chú ý phép chia có dư nhập riêng Thương và Số dư):',
-          items: [
-            { id: 'add', text: `${fmt(aAdd)} + ${fmt(bAdd)}`, answer: aAdd + bAdd, html: stackedMathHTML(aAdd, bAdd, '+') },
-            { id: 'sub', text: `${fmt(aSub)} − ${fmt(bSub)}`, answer: aSub - bSub, html: stackedMathHTML(aSub, bSub, '−') },
-            { id: 'mul', text: `${fmt(aMul)} × ${bMul}`, answer: aMul * bMul, html: stackedMathHTML(aMul, bMul, '×') },
-            { id: 'div', text: `${fmt(divA)} : ${divB}`, q: divQ, r: divR, isDiv: true }
-          ]
-        },
-        {
-          id: 'p2_cmp',
-          part: 2,
-          pts: 1.0,
-          label: 'Bài 2: Điền dấu (>, <, =)',
-          kind: 'compare',
-          level: 'Mức 1',
-          prompt: `So sánh hai số: ${fmt(cmpA)}  [ ? ]  ${fmt(cmpB)}`,
-          answer: cmpAns,
-          explanation: `So sánh từng hàng từ trái sang phải: ${fmt(cmpA)} ${cmpAns} ${fmt(cmpB)}.`
-        },
-        {
-          id: 'p2_expr',
-          part: 2,
-          pts: 1.0,
-          label: 'Bài 3: Tính giá trị biểu thức',
-          kind: 'input',
-          level: 'Mức 2',
-          prompt: `Tính giá trị biểu thức: ${fmt(exprA)} + ${exprB} × ${exprC}`,
-          answer: String(exprAns),
-          explanation: `Thực hiện nhân trước, cộng sau: ${fmt(exprA)} + (${exprB} × ${exprC}) = ${fmt(exprA)} + ${exprB * exprC} = ${fmt(exprAns)}.`
-        },
-        {
-          id: 'p2_geo',
-          part: 2,
-          pts: 1.0,
-          label: isGK1 ? 'Bài 4: Hình học – Chu vi' : 'Bài 4: Hình học – Diện tích',
-          kind: 'geoUnit',
-          level: 'Mức 2',
-          prompt: `Một hình chữ nhật có chiều dài ${rectL} cm, chiều rộng ${rectW} cm. Tính ${geoAskArea ? 'diện tích' : 'chu vi'} hình chữ nhật đó:`,
-          svg: geoAskArea ? SVG.gridRect(Math.min(rectL, 8), Math.min(rectW, 5)) : '',
-          answerNum: String(geoAns),
-          answerUnit: geoUnit,
-          explanation: geoAskArea
-            ? `Diện tích = Dài × Rộng = ${rectL} × ${rectW} = ${geoAns} cm².`
-            : `Chu vi = (Dài + Rộng) × 2 = (${rectL} + ${rectW}) × 2 = ${geoAns} cm.`
-        },
-        {
-          id: 'p2_word',
-          part: 2,
-          pts: 1.0,
-          label: 'Bài 5: Giải toán có lời văn (Nâng cao – Tính ngược)',
-          kind: 'wordBackward',
-          level: 'Mức 3',
-          prompt: `Nam và Mai có một số cái kẹo. Nếu Nam cho Mai ${bx} cái kẹo và Mai cho lại Nam ${by} cái kẹo thì cuối cùng mỗi bạn có ${bk} cái kẹo. Hỏi lúc đầu Nam có bao nhiêu cái kẹo?`,
-          answer: String(backAns),
-          svg: backwardArrowSVG(bx, by, bk, backAns, true),
-          explanation: `Tính ngược từ cuối lên: ${bk} − ${by} + ${bx} = ${backAns} (cái kẹo). Kiểm tra chiều xuôi: ${backAns} − ${bx} + ${by} = ${bk} cái kẹo (đúng!).`
-        }
+    function generateWordPlusProblem(type = 'mix', level = 'medium') {
+      const actualType = type === 'mix' ? pick(['surplus', 'shortage', 'remainder', 'keep', 'backward']) : type;
+      const [minB, maxB] = level === 'easy' ? [12, 40] : level === 'hard' ? [100, 250] : [41, 99];
+      const names = ['Lan', 'Minh', 'Mai', 'Nam', 'Hà', 'An', 'Việt', 'Linh', 'Bình', 'Ngọc'];
+      const contexts = [
+        { item: 'ngôi sao', box: 'hộp', unit: 'bạn' },
+        { item: 'viên kẹo', box: 'túi', unit: 'em nhỏ' },
+        { item: 'quyển sách', box: 'thùng', unit: 'ngăn tủ' },
+        { item: 'quả cam', box: 'sọt', unit: 'túi' },
+        { item: 'bông hoa', box: 'giỏ', unit: 'lọ hoa' },
+        { item: 'viên bi', box: 'hộp', unit: 'bạn' },
+        { item: 'chiếc bút chì', box: 'ống', unit: 'bó' },
+        { item: 'chiếc bánh quy', box: 'khay', unit: 'hộp' },
+        { item: 'thẻ bài', box: 'hộp', unit: 'bạn' },
+        { item: 'quả trứng', box: 'khay', unit: 'túi' }
       ];
 
+      if (actualType === 'backward') {
+        const p1 = pick(names);
+        let p2 = pick(names); while (p2 === p1) p2 = pick(names);
+        const ctx = pick(contexts);
+        const give1 = rand(4, level === 'easy' ? 8 : 15);
+        const give2 = rand(1, give1 - 1);
+        const finalVal = rand(give1 + 5, level === 'hard' ? 60 : 35);
+        const askP1 = Math.random() > 0.5;
+        const p1Start = finalVal + give1 - give2;
+        const p2Start = finalVal - give1 + give2;
+        const ans = askP1 ? p1Start : p2Start;
+        const wrongOther = askP1 ? p2Start : p1Start;
+        return {
+          id: 'wpg_' + Date.now() + '_' + rand(100,999),
+          cat: 'backward', tag: 'Cho – Nhận (Tính ngược từ cuối lên)',
+          prompt: `${p1} và ${p2} có một số ${ctx.item}. Nếu ${p1} cho ${p2} ${give1} ${ctx.item}, sau đó ${p2} cho lại ${p1} ${give2} ${ctx.item} thì cuối cùng mỗi bạn có ${finalVal} ${ctx.item}. Hỏi lúc đầu <strong>${askP1 ? p1 : p2}</strong> có bao nhiêu ${ctx.item}?`,
+          svg: backwardArrowSVG(give1, give2, finalVal, ans, askP1),
+          steps: askP1 ? [
+            { label: `Trước khi nhận lại ${give2} từ ${p2}, ${p1} có:`, expr: `${finalVal} − ${give2}`, ans: finalVal - give2, unit: ctx.item },
+            { label: `Lúc đầu (trước khi cho đi ${give1}), ${p1} có:`, expr: `${finalVal - give2} + ${give1}`, ans: p1Start, unit: ctx.item }
+          ] : [
+            { label: `Trước khi cho lại ${give2} cho ${p1}, ${p2} có:`, expr: `${finalVal} + ${give2}`, ans: finalVal + give2, unit: ctx.item },
+            { label: `Lúc đầu (trước khi nhận ${give1}), ${p2} có:`, expr: `${finalVal + give2} − ${give1}`, ans: p2Start, unit: ctx.item }
+          ],
+          answer: String(ans),
+          answerText: `${ans} ${ctx.item}`,
+          options: makeOptions(ans, [wrongOther, finalVal + give1 + give2, Math.max(1, ans - 2)], ctx.item),
+          explanation: `Tính ngược từ cuối lên cho ${askP1 ? p1 : p2}: ${askP1 ? `${finalVal} − ${give2} + ${give1}` : `${finalVal} + ${give2} − ${give1}`} = ${ans} ${ctx.item}.`
+        };
+      }
+
+      const name = pick(names), ctx = pick(contexts);
+      let boxes, perBox, delta, total, divisor, keep = 0;
+
+      for (let attempt = 0; attempt < 200; attempt++) {
+        boxes = rand(minB, maxB);
+        perBox = rand(4, 9);
+        delta = rand(1, perBox - 1);
+        divisor = rand(2, 9);
+        const prod = boxes * perBox;
+        if (actualType === 'shortage') {
+          total = prod - delta;
+          if (total > 0 && total % divisor === 0) break;
+        } else if (actualType === 'remainder') {
+          total = prod + delta;
+          if (total > 0 && total % divisor > 0) break;
+        } else if (actualType === 'keep') {
+          total = prod + delta;
+          keep = rand(2, 5) * divisor;
+          if (total - keep > 0 && (total - keep) % divisor === 0) break;
+        } else {
+          total = prod + delta;
+          if (total > 0 && total % divisor === 0) break;
+        }
+      }
+
+      const prod = boxes * perBox;
+      if (actualType === 'shortage') {
+        const ans = total / divisor;
+        return {
+          id: 'wpg_' + Date.now() + '_' + rand(100,999),
+          cat: 'shortage', tag: 'Xếp hộp còn thiếu → Chia đều',
+          prompt: `${name} có ${boxes} ${ctx.box} để đựng ${ctx.item}. Nếu mỗi ${ctx.box} đựng ${perBox} ${ctx.item} thì còn thiếu ${delta} ${ctx.item} mới đầy. ${name} đem toàn bộ số ${ctx.item} thực có chia đều vào các ${ctx.unit}, mỗi ${ctx.unit} ${divisor} ${ctx.item}. Hỏi được bao nhiêu ${ctx.unit}?`,
+          svg: wpFlowSVG({ boxes, perBox, delta, deltaSign: '−', total, divisor, ans, unit: ctx.unit }),
+          steps: [
+            { label: `Nếu đầy đủ ${boxes} ${ctx.box} thì có:`, expr: `${boxes} × ${perBox}`, ans: prod, unit: ctx.item },
+            { label: `Số ${ctx.item} thực có là:`, expr: `${prod} − ${delta}`, ans: total, unit: ctx.item },
+            { label: `Số ${ctx.unit} nhận được là:`, expr: `${total} : ${divisor}`, ans, unit: ctx.unit }
+          ],
+          answer: String(ans), answerText: `${ans} ${ctx.unit}`,
+          options: makeOptions(ans, [Math.floor((prod + delta) / divisor), Math.floor(prod / divisor), ans + 1], ctx.unit),
+          explanation: `Bước 1: ${boxes}×${perBox}=${prod}. Bước 2: ${prod}−${delta}=${total}. Bước 3: ${total}:${divisor}=${ans} ${ctx.unit}.`
+        };
+      }
+
+      if (actualType === 'remainder') {
+        const q = Math.floor(total / divisor);
+        const r = total % divisor;
+        return {
+          id: 'wpg_' + Date.now() + '_' + rand(100,999),
+          cat: 'remainder', tag: 'Chia còn dư',
+          prompt: `${name} có ${boxes} ${ctx.box} ${ctx.item}. Nếu mỗi ${ctx.box} đựng ${perBox} ${ctx.item} thì còn thừa ${delta} ${ctx.item}. ${name} đem tất cả số ${ctx.item} đó chia vào các ${ctx.unit}, mỗi ${ctx.unit} ${divisor} ${ctx.item}. Hỏi được nhiều nhất bao nhiêu ${ctx.unit} và còn thừa mấy ${ctx.item}?`,
+          svg: wpFlowSVG({ boxes, perBox, delta, deltaSign: '+', total, divisor, ans: `${q} dư ${r}`, unit: ctx.unit }),
+          steps: [
+            { label: `Số ${ctx.item} trong ${boxes} ${ctx.box} là:`, expr: `${boxes} × ${perBox}`, ans: prod, unit: ctx.item },
+            { label: `Tổng số ${ctx.item} có là:`, expr: `${prod} + ${delta}`, ans: total, unit: ctx.item },
+            { label: `Chia ${total} : ${divisor} (nhập thương & số dư):`, expr: `${total} : ${divisor}`, ans: q, rem: r, unit: ctx.unit }
+          ],
+          answer: `${q} dư ${r}`, answerText: `${q} ${ctx.unit} dư ${r} ${ctx.item}`,
+          options: makeOptions(`${q} dư ${r}`, [`${q + 1} dư ${r}`, `${q} dư ${(r + 1) % divisor || 1}`, `${Math.max(1, q - 1)} dư ${r}`]),
+          explanation: `Bước 1: ${boxes}×${perBox}=${prod}. Bước 2: ${prod}+${delta}=${total}. Bước 3: ${total}:${divisor}=${q} (dư ${r}).`
+        };
+      }
+
+      if (actualType === 'keep') {
+        const afterKeep = total - keep;
+        const ans = afterKeep / divisor;
+        return {
+          id: 'wpg_' + Date.now() + '_' + rand(100,999),
+          cat: 'keep', tag: 'Giữ lại một phần rồi chia',
+          prompt: `${name} có ${boxes} ${ctx.box} ${ctx.item}. Nếu mỗi ${ctx.box} đựng ${perBox} ${ctx.item} thì còn thừa ${delta} ${ctx.item}. ${name} giữ lại ${keep} ${ctx.item} rồi chia đều số còn lại cho các ${ctx.unit}, mỗi ${ctx.unit} ${divisor} ${ctx.item}. Hỏi có bao nhiêu ${ctx.unit}?`,
+          svg: wpFlowSVG({ boxes, perBox, delta, deltaSign: '+', total, keep, afterKeep, divisor, ans, unit: ctx.unit }),
+          steps: [
+            { label: `Số ${ctx.item} trong ${boxes} ${ctx.box} là:`, expr: `${boxes} × ${perBox}`, ans: prod, unit: ctx.item },
+            { label: `Tổng số ${ctx.item} có là:`, expr: `${prod} + ${delta}`, ans: total, unit: ctx.item },
+            { label: `Số ${ctx.item} còn lại sau khi giữ lại là:`, expr: `${total} − ${keep}`, ans: afterKeep, unit: ctx.item },
+            { label: `Số ${ctx.unit} nhận được là:`, expr: `${afterKeep} : ${divisor}`, ans, unit: ctx.unit }
+          ],
+          answer: String(ans), answerText: `${ans} ${ctx.unit}`,
+          options: makeOptions(ans, [Math.floor(total / divisor), ans + 2, Math.max(1, ans - 2)], ctx.unit),
+          explanation: `B1: ${prod}. B2: ${total}. B3: ${total}−${keep}=${afterKeep}. B4: ${afterKeep}:${divisor}=${ans} ${ctx.unit}.`
+        };
+      }
+
+      // Default: surplus
+      const ans = total / divisor;
       return {
-        term,
-        title: preset.title,
-        sub: preset.sub,
-        mins: preset.mins,
-        remainingSec: preset.mins * 60,
-        part1,
-        part2,
-        p1Answers: {},
-        p2Answers: { add: '', sub: '', mul: '', divQ: '', divR: '', cmp: '', expr: '', geoNum: '', geoUnit: 'cm', word: '' },
-        flags: {},
-        result: null
+        id: 'wpg_' + Date.now() + '_' + rand(100,999),
+        cat: 'surplus', tag: 'Thừa → Cộng → Chia',
+        prompt: `${name} có ${boxes} ${ctx.box} để đựng ${ctx.item}. Nếu mỗi ${ctx.box} đựng ${perBox} ${ctx.item} thì còn thừa ${delta} ${ctx.item}. Tất cả số ${ctx.item} đó ${name} đem chia đều cho các ${ctx.unit}, mỗi ${ctx.unit} được ${divisor} ${ctx.item}. Hỏi được bao nhiêu ${ctx.unit}?`,
+        svg: wpFlowSVG({ boxes, perBox, delta, deltaSign: '+', total, divisor, ans, unit: ctx.unit }),
+        steps: [
+          { label: `Số ${ctx.item} trong ${boxes} ${ctx.box} là:`, expr: `${boxes} × ${perBox}`, ans: prod, unit: ctx.item },
+          { label: `Tổng số ${ctx.item} ${name} có là:`, expr: `${prod} + ${delta}`, ans: total, unit: ctx.item },
+          { label: `Số ${ctx.unit} nhận được là:`, expr: `${total} : ${divisor}`, ans, unit: ctx.unit }
+        ],
+        answer: String(ans), answerText: `${ans} ${ctx.unit}`,
+        options: makeOptions(ans, [Math.floor((prod - delta) / divisor), Math.floor(delta / divisor) || 1, ans + 1], ctx.unit),
+        explanation: `Bước 1: ${boxes}×${perBox}=${prod}. Bước 2: ${prod}+${delta}=${total}. Bước 3: ${total}:${divisor}=${ans} ${ctx.unit}.`
       };
     }
 
-    function startMidtermPreset(term, presetId) {
-      const preset = presetId === 'random'
-        ? { id: 'random', title: `Đề ${term.toUpperCase()} Ngẫu Nhiên`, sub: 'Sinh tự động không trùng lặp', mins: term === 'gk1' ? 35 : 40 }
-        : MT_PRESETS[term].find(x => x.id === presetId);
-      mtSession = buildMidtermExam(term, preset);
-      mtPaused = false;
-      if (mtTimer) clearInterval(mtTimer);
-      mtTimer = setInterval(() => {
-        if (!mtSession || mtPaused || currentView !== 'midterm-run') return;
-        mtSession.remainingSec--;
-        const el = document.getElementById('mt-timer');
-        if (el) {
-          const m = Math.floor(mtSession.remainingSec / 60);
-          const s = mtSession.remainingSec % 60;
-          el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-        }
-        if (mtSession.remainingSec <= 0) {
-          clearInterval(mtTimer);
-          finishMidtermExam();
-        }
-      }, 1000);
-      navigate('midterm-run');
+    function renderWordPlus() {
+      const s = state.wordPlusStats || { correct: 0, total: 0, streak: 0 };
+      const acc = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+      return `
+        <div class="space-y-5 animate-pop">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-800">🧩 Toán Lời Văn Nhiều Bước (Lời Văn+)</h1>
+              <p class="text-xs sm:text-sm text-slate-500">12 bài chọn lọc kiểm chứng 100%, máy sinh đề vô hạn kèm sơ đồ SVG & phiếu A4 in gửi phụ huynh</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-2xl no-print">
+              <button onclick="wpTab='curated'; render()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${wpTab==='curated'?'bg-orange-500 text-white shadow':'text-slate-600'}">📚 Bộ đề chọn lọc (12)</button>
+              <button onclick="wpTab='gen'; if(!wpCurrent) wpNewGen(); render()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${wpTab==='gen'?'bg-primary text-white shadow':'text-slate-600'}">🎲 Máy sinh đề</button>
+              <button onclick="wpTab='worksheet'; if(!wpWorksheet.items.length) wpBuildWorksheet(); render()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${wpTab==='worksheet'?'bg-emerald-500 text-white shadow':'text-slate-600'}">🖨️ Phiếu A4</button>
+            </div>
+          </div>
+
+          <div class="no-print grid grid-cols-3 gap-3 text-center text-xs sm:text-sm font-extrabold">
+            <div class="bg-white rounded-2xl p-3 card-shadow border border-slate-100 text-primary">✅ Đúng: ${s.correct}/${s.total}</div>
+            <div class="bg-white rounded-2xl p-3 card-shadow border border-slate-100 text-emerald-600">🎯 Tỷ lệ: ${acc}%</div>
+            <div class="bg-white rounded-2xl p-3 card-shadow border border-slate-100 text-orange-500">🔥 Chuỗi đúng: ${s.streak}</div>
+          </div>
+
+          ${wpTab === 'curated' ? renderWpCurated() : wpTab === 'gen' ? renderWpGen() : renderWpWorksheet()}
+        </div>
+      `;
     }
 
-    function startMiniMock(topicId, title) {
-      const qs = [];
-      for (let i = 0; i < 6; i++) qs.push(generateQuestion(topicId));
-      practiceSession = {
-        topicId,
-        questions: qs,
-        index: 0,
-        selected: null,
-        answered: false,
-        correctCount: 0,
-        finished: false
-      };
-      activeTopicId = topicId;
-      activeTopicTab = 'practice';
-      showToast(`Bắt đầu Mini-Mock: ${title}`);
-      navigate('topic-detail', topicId);
-      activeTopicTab = 'practice';
+    function renderWpCurated() {
+      const list = WP_CURATED.filter(x => wpFilter === 'all' || x.cat === wpFilter);
+      return `
+        <div class="space-y-4">
+          <!-- Mẹo đọc đề - Bẫy dấu câu -->
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-5 flex flex-col sm:flex-row gap-4 items-center">
+            <div class="shrink-0">${SVG.robot(64, 'happy')}</div>
+            <div class="space-y-1.5 text-sm text-amber-950">
+              <div class="font-extrabold text-base text-amber-800">💡 Mẹo Đọc Đề: Tránh "Bẫy Dấu Câu" (Ví dụ bài của Lan)</div>
+              <p>• <strong>Hiểu đúng chuẩn Toán 3:</strong> <em>"Tất cả số ngôi sao đó"</em> = 105 × 8 + 5 = <strong>845 ngôi sao</strong> → 845 : 5 = <strong>169 bạn</strong>.</p>
+              <p>• <strong>Câu đố mẹo (nếu đề hỏi riêng phần thừa):</strong> Nếu chỉ lấy <em>"5 ngôi sao còn thừa đó"</em> đem chia → 5 : 5 = <strong>1 bạn</strong>.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            ${[
+              ['all','Tất cả (12)'],
+              ['surplus','Thừa → Cộng → Chia'],
+              ['shortage','Thiếu → Trừ → Chia'],
+              ['advanced','Nâng cao (Dư / Giữ lại / Mỗi phần)']
+            ].map(([k, lbl]) => `
+              <button onclick="wpFilter='${k}'; render()" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition ${wpFilter===k?'bg-slate-800 text-white':'bg-white border border-slate-200 text-slate-600'}">${lbl}</button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${list.map(item => `
+              <div class="bg-white rounded-3xl p-5 card-shadow border border-slate-100 space-y-3 flex flex-col justify-between">
+                <div class="space-y-2">
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${item.cat==='shortage'?'bg-rose-50 text-rose-600':item.cat==='advanced'?'bg-purple-50 text-exam':'bg-blue-50 text-primary'}">${item.tag}</span>
+                  <h3 class="font-extrabold text-slate-800 text-base">${item.title}</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">${item.prompt}</p>
+                </div>
+                <div class="space-y-2 pt-2">
+                  ${wpFlowSVG(item.diagram)}
+                  <details class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-sm">
+                    <summary class="font-extrabold text-primary cursor-pointer">Xem lời giải từng bước (${item.answerText})</summary>
+                    <ol class="mt-2 space-y-1 text-slate-700 list-decimal pl-5">
+                      ${item.steps.map(st => `<li>${st.label} <strong>${st.expr} = ${st.ans}${st.rem!==undefined?` (dư ${st.rem})`:''}</strong> (${st.unit})</li>`).join('')}
+                    </ol>
+                    <div class="mt-1.5 font-extrabold text-emerald-700">Đáp số: ${item.answerText}.</div>
+                  </details>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function wpNewGen() {
+      wpCurrent = generateWordPlusProblem(wpGenCfg.type, wpGenCfg.level);
+      wpShowHint = false;
+      wpAnswerState = null;
+      wpSelectedMcq = null;
+    }
+
+    function renderWpGen() {
+      const q = wpCurrent;
+      return `
+        <div class="bg-white rounded-3xl p-5 sm:p-7 card-shadow border border-slate-100 space-y-5 max-w-4xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-bold">
+              <select onchange="wpGenCfg.type=this.value; wpNewGen(); render()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold">
+                <option value="mix" ${wpGenCfg.type==='mix'?'selected':''}>Trộn ngẫu nhiên</option>
+                <option value="surplus" ${wpGenCfg.type==='surplus'?'selected':''}>Xếp hộp còn thừa → chia đều</option>
+                <option value="shortage" ${wpGenCfg.type==='shortage'?'selected':''}>Xếp hộp còn thiếu → chia đều</option>
+                <option value="remainder" ${wpGenCfg.type==='remainder'?'selected':''}>Chia còn dư</option>
+                <option value="keep" ${wpGenCfg.type==='keep'?'selected':''}>Giữ lại một phần rồi chia</option>
+                <option value="backward" ${wpGenCfg.type==='backward'?'selected':''}>Cho – Nhận (Tính ngược)</option>
+              </select>
+              <select onchange="wpGenCfg.level=this.value; wpNewGen(); render()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold">
+                <option value="easy" ${wpGenCfg.level==='easy'?'selected':''}>Dễ (12–40 hộp)</option>
+                <option value="medium" ${wpGenCfg.level==='medium'?'selected':''}>Vừa (41–99 hộp)</option>
+                <option value="hard" ${wpGenCfg.level==='hard'?'selected':''}>Khó (100–250 hộp)</option>
+              </select>
+              <button onclick="wpGenCfg.mode=wpGenCfg.mode==='steps'?'mcq':'steps'; wpAnswerState=null; render()" class="px-3 py-2 rounded-xl border border-primary bg-blue-50 text-primary font-bold">Chế độ: ${wpGenCfg.mode==='steps'?'Giải từng bước':'Trắc nghiệm'}</button>
+            </div>
+            <button onclick="wpNewGen(); render()" class="btn-press bg-primary text-white font-extrabold px-5 py-2.5 rounded-2xl text-sm">🎲 Sinh đề mới</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2">
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-primary">${q.tag}</span>
+            <div class="text-base sm:text-lg font-extrabold text-slate-800 leading-relaxed">${q.prompt}</div>
+          </div>
+
+          ${q.svg ? `<div>${q.svg}</div>` : ''}
+
+          ${wpGenCfg.mode === 'mcq' ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${q.options.map((opt, i) => {
+                let cls = 'border-slate-200 bg-white text-slate-800 hover:border-primary';
+                if (wpAnswerState) {
+                  if (String(opt.value) === String(q.answer)) cls = 'border-correct bg-emerald-50 text-emerald-800';
+                  else if (String(opt.value) === String(wpSelectedMcq)) cls = 'border-wrong bg-red-50 text-wrong';
+                }
+                return `<button ${wpAnswerState?'disabled':''} onclick="checkWpMcq(${i})" class="p-4 rounded-2xl border-2 text-left font-bold flex items-center gap-3 ${cls}">
+                  <span class="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-xs font-extrabold">${['A','B','C','D'][i]}</span>
+                  <span>${opt.label}</span>
+                </button>`;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${q.steps.map((st, idx) => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="text-sm font-bold text-slate-700">Bước ${idx+1}: ${st.label} ${wpShowHint ? `<span class="text-amber-700 font-extrabold">(${st.expr})</span>` : ''}</div>
+                  <div class="flex items-center gap-2">
+                    <input id="wp-step-${idx}" type="number" placeholder="Kết quả" class="w-28 px-3 py-2 rounded-xl border-2 border-slate-300 font-extrabold text-center"/>
+                    ${st.rem !== undefined ? `<input id="wp-rem-${idx}" type="number" placeholder="Dư" class="w-20 px-3 py-2 rounded-xl border-2 border-slate-300 font-extrabold text-center"/>` : ''}
+                    <span class="text-xs font-bold text-slate-500">${st.unit}</span>
+                  </div>
+                </div>
+              `).join('')}
+              <div class="flex flex-wrap gap-2 justify-end pt-1">
+                <button onclick="wpShowHint=!wpShowHint; render()" class="btn-press px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-sm">💡 ${wpShowHint?'Ẩn gợi ý':'Gợi ý phép tính'}</button>
+                <button onclick="checkWpSteps()" class="btn-press px-6 py-2.5 rounded-2xl bg-emerald-500 text-white font-extrabold text-sm">Kiểm tra lời giải</button>
+              </div>
+            </div>
+          `}
+
+          ${wpAnswerState ? `
+            <div class="p-4 rounded-2xl border ${wpAnswerState.ok?'bg-emerald-50 border-emerald-200 text-emerald-900':'bg-red-50 border-red-200 text-red-900'} text-sm space-y-1">
+              <div class="font-extrabold">${wpAnswerState.feedback}</div>
+              <div>${q.explanation}</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function recordWpResult(ok, q) {
+      if (!state.wordPlusStats) state.wordPlusStats = { correct: 0, total: 0, streak: 0, bestStreak: 0 };
+      state.wordPlusStats.total++;
+      if (ok) {
+        state.wordPlusStats.correct++;
+        state.wordPlusStats.streak++;
+        if (state.wordPlusStats.streak > (state.wordPlusStats.bestStreak || 0)) state.wordPlusStats.bestStreak = state.wordPlusStats.streak;
+        state.stars += 3;
+        Sound.correct();
+      } else {
+        state.wordPlusStats.streak = 0;
+        Sound.wrong();
+        recordAnswer({ id: q.id, topicId: 4, prompt: q.prompt.replace(/<[^>]+>/g,''), answer: q.answerText, explanation: q.explanation, svg: q.svg }, false);
+      }
+      saveState();
+    }
+
+    function checkWpMcq(idx) {
+      const q = wpCurrent;
+      const opt = q.options[idx];
+      if (!opt) return;
+      wpSelectedMcq = opt.value;
+      const ok = String(opt.value) === String(q.answer);
+      wpAnswerState = { ok, feedback: ok ? '🎉 Chính xác! +3 sao!' : `Chưa đúng rồi! Đáp án đúng là: ${q.answerText}.` };
+      recordWpResult(ok, q);
       render();
     }
 
-    function renderMidtermHub() {
-      const syl = MT_SYLLABUS[midtermTerm];
-      const list = state.midtermHistory.filter(h => h.term === midtermTerm);
-      const best = list.length ? Math.max(...list.map(x => Number(x.score))) : 0;
-      const avg = list.length ? (list.reduce((s, x) => s + Number(x.score), 0) / list.length).toFixed(1) : '0.0';
-
-      return `
-        <div class="space-y-6 animate-pop">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h1 class="text-2xl font-extrabold text-slate-800">⭐ Các Phần Thi Giữa Kì (GK1 & GK2)</h1>
-              <p class="text-sm text-slate-500">Chuẩn cấu trúc 2 phần (Trắc nghiệm 4,0đ + Tự luận 6,0đ) – Thang 10 điểm</p>
-            </div>
-            <div class="flex bg-slate-100 p-1 rounded-2xl self-start">
-              <button onclick="midtermTerm='gk1'; render()" class="px-4 py-2 rounded-xl text-sm font-bold ${midtermTerm==='gk1'?'bg-primary text-white shadow':'text-slate-600'}">Giữa Kì 1 (GK1)</button>
-              <button onclick="midtermTerm='gk2'; render()" class="px-4 py-2 rounded-xl text-sm font-bold ${midtermTerm==='gk2'?'bg-exam text-white shadow':'text-slate-600'}">Giữa Kì 2 (GK2)</button>
-            </div>
-          </div>
-
-          <!-- Sub-tabs -->
-          <div class="flex flex-wrap gap-2">
-            <button onclick="midtermSubTab='exams'; render()" class="px-4 py-2 rounded-2xl text-sm font-bold ${midtermSubTab==='exams'?'bg-slate-800 text-white':'bg-white border border-slate-200 text-slate-600'}">📝 Bộ đề trọn gói (4 + Ngẫu nhiên)</button>
-            <button onclick="midtermSubTab='syllabus'; render()" class="px-4 py-2 rounded-2xl text-sm font-bold ${midtermSubTab==='syllabus'?'bg-slate-800 text-white':'bg-white border border-slate-200 text-slate-600'}">📋 Đề cương & Lỗi cần tránh</button>
-            <button onclick="midtermSubTab='mini'; render()" class="px-4 py-2 rounded-2xl text-sm font-bold ${midtermSubTab==='mini'?'bg-slate-800 text-white':'bg-white border border-slate-200 text-slate-600'}">⚡ Luyện riêng từng phần (10p)</button>
-          </div>
-
-          ${midtermSubTab === 'exams' ? `
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              ${MT_PRESETS[midtermTerm].map(p => `
-                <div class="bg-white rounded-3xl p-5 card-shadow border border-slate-100 flex flex-col justify-between gap-4">
-                  <div>
-                    <span class="text-xs font-bold px-2.5 py-1 rounded-full ${p.level===3?'bg-rose-50 text-rose-600':p.level===2?'bg-blue-50 text-primary':'bg-emerald-50 text-emerald-700'}">Mức độ ${p.level} • ${p.mins} phút</span>
-                    <h3 class="text-lg font-extrabold text-slate-800 mt-2">${p.title}</h3>
-                    <p class="text-xs text-slate-500 mt-1">${p.sub}</p>
-                    <p class="text-xs font-semibold text-slate-600 mt-2">Phần I: 8 câu TN (4,0đ) • Phần II: 5 bài TL (6,0đ)</p>
-                  </div>
-                  <button onclick="startMidtermPreset('${midtermTerm}', '${p.id}')" class="btn-press w-full py-2.5 rounded-2xl font-bold text-white ${midtermTerm==='gk1'?'bg-primary':'bg-exam'}">Bắt đầu làm bài</button>
-                </div>
-              `).join('')}
-              <div class="bg-gradient-to-br from-amber-400 to-orange-500 text-white rounded-3xl p-5 card-shadow flex flex-col justify-between gap-4">
-                <div>
-                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/25">Vô hạn đề mới</span>
-                  <h3 class="text-lg font-extrabold mt-2">Tạo Đề ${midtermTerm.toUpperCase()} Ngẫu Nhiên</h3>
-                  <p class="text-xs text-amber-50 mt-1">Sinh bộ câu hỏi mới hoàn toàn không trùng lặp để luyện tập liên tục.</p>
-                </div>
-                <button onclick="startMidtermPreset('${midtermTerm}', 'random')" class="btn-press w-full py-2.5 rounded-2xl font-extrabold bg-white text-orange-600">🎲 Sinh đề mới ngay</button>
-              </div>
-            </div>
-
-            <!-- Score History SVG Chart -->
-            <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-100 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <h2 class="font-extrabold text-lg text-slate-800">📈 Biểu đồ điểm thi ${midtermTerm.toUpperCase()}</h2>
-                <div class="flex gap-3 text-xs font-bold">
-                  <span class="px-3 py-1 rounded-full bg-blue-50 text-primary">Đã thi: ${list.length}</span>
-                  <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">Cao nhất: ${best}</span>
-                  <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700">Trung bình: ${avg}</span>
-                </div>
-              </div>
-              ${list.length === 0 ? `<p class="text-sm text-slate-500">Chưa có lịch sử thi ${midtermTerm.toUpperCase()}. Em hãy hoàn thành 1 đề để mở biểu đồ và nhận huy hiệu nhé!</p>` : renderMidtermHistoryChart(list)}
-            </div>
-          ` : ''}
-
-          ${midtermSubTab === 'syllabus' ? `
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-              <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-100 space-y-3">
-                <h2 class="font-extrabold text-lg text-slate-800">${syl.title}</h2>
-                <div class="text-xs font-bold text-primary">${syl.scope}</div>
-                <ul class="space-y-2 text-sm text-slate-700">
-                  ${syl.items.map(it => `<li class="flex gap-2"><span class="text-correct font-extrabold">✔</span><span>${it}</span></li>`).join('')}
-                </ul>
-              </div>
-              <div class="bg-rose-50/70 rounded-3xl p-6 border border-rose-200 space-y-3">
-                <h2 class="font-extrabold text-lg text-rose-700">⚠️ Lỗi sai thường gặp cần tránh</h2>
-                <ul class="space-y-2.5 text-sm text-rose-900">
-                  ${syl.mistakes.map(m => `<li class="flex gap-2 bg-white/80 p-3 rounded-2xl border border-rose-100"><span class="font-extrabold">!</span><span>${m}</span></li>`).join('')}
-                </ul>
-              </div>
-            </div>
-          ` : ''}
-
-          ${midtermSubTab === 'mini' ? `
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              ${(midtermTerm === 'gk1'
-                ? [
-                    { t: 1, name: 'Số học & Cộng trừ PV 1 000' },
-                    { t: 2, name: 'Bảng nhân chia & Một phần mấy' },
-                    { t: 3, name: 'Hình học (Trung điểm, Tròn, Góc)' },
-                    { t: 4, name: 'Gấp/giảm & Phép chia có dư' }
-                  ]
-                : [
-                    { t: 8, name: 'Số đến 10 000, Làm tròn & La Mã' },
-                    { t: 9, name: 'Chu vi & Diện tích (cm / cm²)' },
-                    { t: 10, name: 'Bốn phép tính PV 10 000' },
-                    { t: 4, name: 'Chia có dư & Số dư lớn nhất' }
-                  ]
-              ).map(m => `
-                <div class="bg-white rounded-3xl p-5 card-shadow border border-slate-100 space-y-3">
-                  <div class="font-extrabold text-slate-800">${m.name}</div>
-                  <div class="text-xs text-slate-500">Mini-Mock 6 câu • Khoảng 10 phút</div>
-                  <button onclick="startMiniMock(${m.t}, '${m.name}')" class="btn-press w-full py-2 rounded-2xl bg-blue-50 hover:bg-primary hover:text-white text-primary font-bold text-sm transition">Luyện ngay →</button>
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
-        </div>
-      `;
+    function checkWpSteps() {
+      const q = wpCurrent;
+      let allOk = true;
+      q.steps.forEach((st, idx) => {
+        const val = document.getElementById(`wp-step-${idx}`)?.value?.trim();
+        if (Number(val) !== Number(st.ans) || val === '') allOk = false;
+        if (st.rem !== undefined) {
+          const rv = document.getElementById(`wp-rem-${idx}`)?.value?.trim();
+          if (Number(rv) !== Number(st.rem) || rv === '') allOk = false;
+        }
+      });
+      wpAnswerState = { ok: allOk, feedback: allOk ? `🎉 Xuất sắc! Đáp số: ${q.answerText}. (+3 sao)` : `Có bước chưa chính xác. Em xem lại lời giải mẫu bên dưới nhé!` };
+      recordWpResult(allOk, q);
+      render();
     }
 
-    function renderMidtermHistoryChart(list) {
-      const recent = list.slice(0, 6).reverse();
-      const labels = recent.map((x, i) => `L${i + 1}`);
-      const values = recent.map(x => Number(x.score));
-      return `<div>${SVG.barChart(labels, values, 'đ')}</div>`;
+    function wpBuildWorksheet() {
+      const items = [];
+      for (let i = 0; i < wpWorksheet.count; i++) items.push(generateWordPlusProblem(wpWorksheet.type, wpWorksheet.level));
+      wpWorksheet.items = items;
     }
 
-    function renderMidtermRun() {
-      if (!mtSession) { navigate('midterm'); return ''; }
-      const m = Math.floor(mtSession.remainingSec / 60);
-      const s = mtSession.remainingSec % 60;
-      const p1Done = Object.keys(mtSession.p1Answers).length;
+    function copyFullZaloReport() {
+      const ws = state.wordPlusStats || { correct: 0, total: 0 };
+      const mt = state.midtermHistory.length ? `${state.midtermHistory[0].score}/10 (${state.midtermHistory[0].examTitle})` : 'Chưa thi';
+      const ex = state.examHistory.length ? `${state.examHistory[0].score}/10 (${state.examHistory[0].title})` : 'Chưa thi';
+      copyReportText(`📊 BÁO CÁO TIẾN ĐỘ TOÁN LỚP 3 (KNTT):\n• Tổng sao tích lũy: ⭐ ${state.stars}\n• Lời Văn+ (Nhiều bước): Đúng ${ws.correct}/${ws.total} bài\n• Thi Giữa Kì gần nhất: ${mt}\n• Luyện thi gần nhất: ${ex}\n• Câu cần ôn trong Sổ tay: ${state.wrongNotebook.length} câu.`);
+    }
 
+    function renderWpWorksheet() {
       return `
-        <div class="space-y-5 animate-pop">
-          <!-- Print Header -->
-          <div class="print-only border-b-2 border-slate-800 pb-4 mb-6">
-            <div class="flex justify-between text-sm font-bold">
-              <div>TRƯỜNG TIỂU HỌC: .............................<br/>Họ và tên: ........................................<br/>Lớp: 3.....</div>
-              <div class="text-right">KIỂM TRA ${mtSession.term.toUpperCase()} – MÔN TOÁN<br/>${mtSession.title} (${mtSession.mins} phút)<br/>Điểm: ........... / 10</div>
+        <div class="space-y-5">
+          <div class="no-print bg-white rounded-3xl p-5 card-shadow border border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-bold items-center">
+              <select onchange="wpWorksheet.count=Number(this.value)" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold">
+                <option value="4" ${wpWorksheet.count===4?'selected':''}>4 bài</option>
+                <option value="6" ${wpWorksheet.count===6?'selected':''}>6 bài</option>
+                <option value="8" ${wpWorksheet.count===8?'selected':''}>8 bài</option>
+              </select>
+              <select onchange="wpWorksheet.type=this.value" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold">
+                <option value="mix" ${wpWorksheet.type==='mix'?'selected':''}>Trộn các dạng</option>
+                <option value="surplus" ${wpWorksheet.type==='surplus'?'selected':''}>Thừa → Cộng → Chia</option>
+                <option value="shortage" ${wpWorksheet.type==='shortage'?'selected':''}>Thiếu → Trừ → Chia</option>
+                <option value="backward" ${wpWorksheet.type==='backward'?'selected':''}>Cho – Nhận (Tính ngược)</option>
+              </select>
+              <select onchange="wpWorksheet.level=this.value" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold">
+                <option value="easy" ${wpWorksheet.level==='easy'?'selected':''}>Dễ</option>
+                <option value="medium" ${wpWorksheet.level==='medium'?'selected':''}>Vừa</option>
+                <option value="hard" ${wpWorksheet.level==='hard'?'selected':''}>Khó</option>
+              </select>
+              <label class="flex items-center gap-1.5 px-2 text-xs font-bold text-slate-700 cursor-pointer">
+                <input type="checkbox" ${wpWorksheet.showKey?'checked':''} onchange="wpWorksheet.showKey=this.checked; render()"/> Kèm đáp án cuối trang
+              </label>
             </div>
-            <div class="mt-2 text-xs">Lời phê của giáo viên: ............................................................................................................</div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="wpBuildWorksheet(); render()" class="btn-press bg-emerald-500 text-white font-bold px-4 py-2 rounded-2xl text-xs sm:text-sm">🔄 Tạo phiếu mới</button>
+              <button onclick="window.print()" class="btn-press bg-slate-800 text-white font-bold px-4 py-2 rounded-2xl text-xs sm:text-sm">🖨 In / Lưu PDF</button>
+              <button onclick="copyFullZaloReport()" class="btn-press bg-blue-50 text-primary font-bold px-4 py-2 rounded-2xl text-xs sm:text-sm">📋 Chép báo cáo Zalo</button>
+            </div>
           </div>
 
-          <!-- Sticky Action Bar -->
-          <div class="no-print bg-white rounded-3xl p-4 card-shadow flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="font-extrabold text-slate-800">${mtSession.title} (${mtSession.term.toUpperCase()})</div>
-              <div class="text-xs text-slate-500">Trắc nghiệm đã chọn: ${p1Done}/${mtSession.part1.length} • Phần II: 5 bài tự luận</div>
+          <!-- Printable A4 Sheet -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 card-shadow border border-slate-200 space-y-6">
+            <div class="border-b-2 border-slate-800 pb-4 flex justify-between text-sm font-bold">
+              <div>PHIẾU BÀI TẬP TOÁN LỚP 3 – LỜI VĂN NHIỀU BƯỚC<br/>Họ và tên: ........................................</div>
+              <div class="text-right">Ngày làm: ....../....../202...<br/>Điểm / Nhận xét: ..................</div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <div id="mt-timer" class="font-mono font-extrabold text-lg px-4 py-1.5 rounded-2xl bg-slate-100 text-slate-800">${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</div>
-              <button onclick="mtPaused=!mtPaused; render()" class="px-3 py-2 rounded-2xl bg-amber-100 text-amber-800 font-bold text-xs">${mtPaused ? '▶ Tiếp tục' : '⏸ Tạm dừng'}</button>
-              <button onclick="window.print()" class="px-3 py-2 rounded-2xl bg-slate-100 text-slate-700 font-bold text-xs">🖨 In đề (PDF)</button>
-              <button onclick="confirmFinishMidterm()" class="btn-press bg-exam text-white font-bold px-5 py-2 rounded-2xl text-sm">Nộp bài</button>
-            </div>
-          </div>
 
-          <!-- PART I -->
-          <div class="bg-white rounded-3xl p-5 sm:p-6 card-shadow space-y-5">
-            <h2 class="text-lg font-extrabold text-primary border-b border-slate-100 pb-2">PHẦN I – TRẮC NGHIỆM (4,0 điểm – mỗi câu 0,5 điểm)</h2>
             <div class="space-y-6">
-              ${mtSession.part1.map((q, i) => `
-                <div class="p-4 rounded-2xl bg-slate-50/70 border border-slate-100 space-y-3">
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="font-bold text-slate-800"><span class="text-primary">${q.label} (${q.level}):</span> ${q.prompt}</div>
-                    <button onclick="mtSession.flags[${i}]=!mtSession.flags[${i}]; render()" class="no-print text-xs px-2 py-1 rounded-lg border ${mtSession.flags[i]?'bg-amber-100 border-amber-300':'bg-white border-slate-200'}">🚩</button>
-                  </div>
-                  ${q.svg ? `<div>${q.svg}</div>` : ''}
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    ${q.options.map((opt, oi) => {
-                      const sel = mtSession.p1Answers[i] === opt.value;
-                      return `
-                        <button onclick="mtSession.p1Answers[${i}]='${String(opt.value).replace(/'/g,"\\'")}'; render()" class="p-3 rounded-xl border-2 text-left text-sm font-bold flex items-center gap-2.5 transition ${sel ? 'border-primary bg-blue-50 text-primary' : 'border-slate-200 bg-white text-slate-700 hover:border-primary'}">
-                          <span class="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-xs">${['A','B','C','D'][oi]}</span>
-                          <span>${opt.label}</span>
-                        </button>
-                      `;
-                    }).join('')}
+              ${wpWorksheet.items.map((it, i) => `
+                <div class="space-y-2 border-b border-dashed border-slate-200 pb-4">
+                  <div class="text-sm sm:text-base font-bold text-slate-800">Bài ${i + 1}: ${it.prompt}</div>
+                  <div class="text-xs font-bold text-slate-500">Bài giải:</div>
+                  <div class="space-y-4 pt-1">
+                    <div class="border-b border-slate-300 h-5"></div>
+                    <div class="border-b border-slate-300 h-5"></div>
+                    <div class="border-b border-slate-300 h-5"></div>
+                    <div class="text-right text-xs font-bold text-slate-600">Đáp số: ..............................</div>
                   </div>
                 </div>
               `).join('')}
             </div>
-          </div>
 
-          <!-- PART II -->
-          <div class="bg-white rounded-3xl p-5 sm:p-6 card-shadow space-y-6 print-page-break">
-            <h2 class="text-lg font-extrabold text-exam border-b border-slate-100 pb-2">PHẦN II – TỰ LUẬN & THỰC HÀNH (6,0 điểm)</h2>
-
-            <!-- Bài 1 -->
-            <div class="space-y-3">
-              <div class="font-extrabold text-slate-800">${mtSession.part2[0].label} (2,0 điểm)</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                ${mtSession.part2[0].items.map(it => it.isDiv ? `
-                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <div class="font-bold text-slate-800">${it.text}</div>
-                    <div class="flex gap-2">
-                      <input type="number" placeholder="Thương" value="${mtSession.p2Answers.divQ}" oninput="mtSession.p2Answers.divQ=this.value" class="w-1/2 px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm"/>
-                      <input type="number" placeholder="Số dư" value="${mtSession.p2Answers.divR}" oninput="mtSession.p2Answers.divR=this.value" class="w-1/2 px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm"/>
-                    </div>
-                  </div>
-                ` : `
-                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <div class="font-bold text-slate-800">${it.text} =</div>
-                    <input type="number" placeholder="Nhập kết quả..." value="${mtSession.p2Answers[it.id]}" oninput="mtSession.p2Answers['${it.id}']=this.value" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm"/>
+            ${wpWorksheet.showKey ? `
+              <div class="print-page-break pt-4 space-y-2">
+                <h3 class="font-extrabold text-base text-slate-800 border-b border-slate-300 pb-1">🔑 ĐÁP ÁN & HƯỚNG DẪN CHẤM (Dành cho phụ huynh / giáo viên)</h3>
+                ${wpWorksheet.items.map((it, i) => `
+                  <div class="text-xs sm:text-sm text-slate-700 py-1 border-b border-slate-100">
+                    <strong>Bài ${i+1}:</strong> ${it.explanation} → <strong>Đáp số: ${it.answerText}.</strong>
                   </div>
                 `).join('')}
               </div>
-            </div>
-
-            <!-- Bài 2 -->
-            <div class="space-y-2">
-              <div class="font-extrabold text-slate-800">${mtSession.part2[1].label} (1,0 điểm)</div>
-              <div class="text-sm font-semibold text-slate-700">${mtSession.part2[1].prompt}</div>
-              <div class="flex gap-2">
-                ${['>','<','='].map(sign => `
-                  <button onclick="mtSession.p2Answers.cmp='${sign}'; render()" class="w-14 h-12 rounded-2xl border-2 font-extrabold text-xl ${mtSession.p2Answers.cmp===sign?'border-primary bg-blue-50 text-primary':'border-slate-200 bg-white'}">${sign}</button>
-                `).join('')}
-              </div>
-            </div>
-
-            <!-- Bài 3 -->
-            <div class="space-y-2">
-              <div class="font-extrabold text-slate-800">${mtSession.part2[2].label} (1,0 điểm)</div>
-              <div class="text-sm font-semibold text-slate-700">${mtSession.part2[2].prompt}</div>
-              <input type="number" placeholder="Nhập giá trị biểu thức..." value="${mtSession.p2Answers.expr}" oninput="mtSession.p2Answers.expr=this.value" class="w-full max-w-xs px-4 py-2.5 rounded-2xl border-2 border-slate-200 font-bold"/>
-            </div>
-
-            <!-- Bài 4 -->
-            <div class="space-y-2">
-              <div class="font-extrabold text-slate-800">${mtSession.part2[3].label} (1,0 điểm)</div>
-              <div class="text-sm font-semibold text-slate-700">${mtSession.part2[3].prompt}</div>
-              ${mtSession.part2[3].svg ? `<div>${mtSession.part2[3].svg}</div>` : ''}
-              <div class="flex gap-2 max-w-sm">
-                <input type="number" placeholder="Kết quả số..." value="${mtSession.p2Answers.geoNum}" oninput="mtSession.p2Answers.geoNum=this.value" class="flex-1 px-4 py-2.5 rounded-2xl border-2 border-slate-200 font-bold"/>
-                <select onchange="mtSession.p2Answers.geoUnit=this.value" class="px-3 py-2.5 rounded-2xl border-2 border-slate-200 font-bold bg-white">
-                  ${['cm','cm²','dm','m'].map(u => `<option value="${u}" ${mtSession.p2Answers.geoUnit===u?'selected':''}>${u}</option>`).join('')}
-                </select>
-              </div>
-            </div>
-
-            <!-- Bài 5 -->
-            <div class="space-y-2">
-              <div class="font-extrabold text-slate-800">${mtSession.part2[4].label} (1,0 điểm)</div>
-              <div class="text-sm font-semibold text-slate-700">${mtSession.part2[4].prompt}</div>
-              <input type="number" placeholder="Nhập số cái kẹo lúc đầu..." value="${mtSession.p2Answers.word}" oninput="mtSession.p2Answers.word=this.value" class="w-full max-w-xs px-4 py-2.5 rounded-2xl border-2 border-slate-200 font-bold"/>
-            </div>
-
-            <div class="no-print flex justify-end pt-3">
-              <button onclick="confirmFinishMidterm()" class="btn-press bg-exam text-white font-extrabold px-8 py-3 rounded-2xl shadow-lg">Nộp bài & Xem điểm</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function confirmFinishMidterm() {
-      const unanswered = mtSession.part1.filter((_, i) => !mtSession.p1Answers[i]).length;
-      showModal(
-        'Nộp bài thi giữa kì?',
-        unanswered > 0 ? `Phần I còn <strong>${unanswered}</strong> câu trắc nghiệm chưa chọn. Em vẫn muốn nộp bài ngay chứ?` : 'Em đã hoàn thành các câu trắc nghiệm. Sẵn sàng nộp bài để chấm điểm nhé!',
-        [
-          { text: 'Làm tiếp', className: 'px-4 py-2 rounded-xl font-bold text-sm bg-slate-100 text-slate-700' },
-          { text: 'Nộp bài ngay', className: 'px-4 py-2 rounded-xl font-bold text-sm bg-exam text-white', onClick: finishMidtermExam }
-        ]
-      );
-    }
-
-    function finishMidtermExam() {
-      if (mtTimer) clearInterval(mtTimer);
-      let p1Score = 0;
-      const p1Checks = mtSession.part1.map((q, i) => {
-        const ok = String(mtSession.p1Answers[i] || '') === String(q.answer);
-        if (ok) p1Score += 0.5;
-        recordAnswer(q, ok);
-        return ok;
-      });
-
-      let p2Score = 0;
-      const b1 = mtSession.part2[0].items;
-      const aOk = Number(mtSession.p2Answers.add) === b1[0].answer;
-      const sOk = Number(mtSession.p2Answers.sub) === b1[1].answer;
-      const mOk = Number(mtSession.p2Answers.mul) === b1[2].answer;
-      const dOk = Number(mtSession.p2Answers.divQ) === b1[3].q && Number(mtSession.p2Answers.divR) === b1[3].r;
-      p2Score += (aOk?0.5:0) + (sOk?0.5:0) + (mOk?0.5:0) + (dOk?0.5:0);
-
-      const cmpOk = mtSession.p2Answers.cmp === mtSession.part2[1].answer;
-      const exprOk = String(mtSession.p2Answers.expr).trim() === mtSession.part2[2].answer;
-      const geoOk = String(mtSession.p2Answers.geoNum).trim() === mtSession.part2[3].answerNum && mtSession.p2Answers.geoUnit === mtSession.part2[3].answerUnit;
-      const wordOk = String(mtSession.p2Answers.word).trim() === mtSession.part2[4].answer;
-      p2Score += (cmpOk?1:0) + (exprOk?1:0) + (geoOk?1:0) + (wordOk?1:0);
-
-      const total = Number((p1Score + p2Score).toFixed(2));
-      let rank = 'Cần cố gắng thêm';
-      if (total >= 9) rank = 'Hoàn thành xuất sắc';
-      else if (total >= 7) rank = 'Hoàn thành tốt';
-      else if (total >= 5) rank = 'Hoàn thành';
-
-      mtSession.result = { p1Score, p2Score, total, rank, p1Checks, b1Checks: { aOk, sOk, mOk, dOk }, cmpOk, exprOk, geoOk, wordOk };
-      state.midtermHistory.unshift({
-        id: 'mt_' + Date.now(),
-        term: mtSession.term,
-        examTitle: mtSession.title,
-        date: new Date().toLocaleDateString('vi-VN'),
-        score: total,
-        p1Score,
-        p2Score
-      });
-      saveState();
-      Sound.fanfare();
-      navigate('midterm-result');
-    }
-
-    function renderMidtermResult() {
-      if (!mtSession || !mtSession.result) { navigate('midterm'); return ''; }
-      const r = mtSession.result;
-      return `
-        <div class="space-y-6 animate-pop">
-          <div class="bg-white rounded-3xl p-8 card-shadow text-center space-y-3">
-            <div class="flex justify-center">${SVG.robot(90, r.total >= 5 ? 'happy' : 'sad')}</div>
-            <div class="text-xs font-bold uppercase tracking-wide text-exam">${mtSession.title} (${mtSession.term.toUpperCase()})</div>
-            <div class="text-5xl font-extrabold text-primary">${r.total} / 10 điểm</div>
-            <div class="inline-block px-4 py-1.5 rounded-full text-sm font-extrabold ${r.total>=9?'bg-emerald-100 text-emerald-800':r.total>=7?'bg-blue-100 text-blue-800':r.total>=5?'bg-amber-100 text-amber-800':'bg-red-100 text-red-800'}">Xếp loại (TT27): ${r.rank}</div>
-            <div class="text-sm text-slate-600 font-semibold">Phần I (Trắc nghiệm): ${r.p1Score}/4,0đ &nbsp;•&nbsp; Phần II (Tự luận): ${r.p2Score}/6,0đ</div>
-            <div class="no-print flex flex-wrap justify-center gap-3 pt-2">
-              <button onclick="navigate('midterm')" class="btn-press bg-primary text-white font-bold px-5 py-2.5 rounded-2xl">Quay lại Thi Giữa Kì</button>
-              <button onclick="window.print()" class="btn-press bg-slate-100 text-slate-700 font-bold px-5 py-2.5 rounded-2xl">🖨 In đáp án (PDF)</button>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-3xl p-6 card-shadow space-y-5">
-            <h2 class="font-extrabold text-lg text-slate-800">📖 Hướng dẫn giải chi tiết Phần II</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              ${mtSession.part2[0].items.slice(0,3).map(it => `<div><div class="text-xs font-bold mb-1">${it.text}</div>${it.html}</div>`).join('')}
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-50 text-sm">
-              <strong>Bài 1 (Chia có dư):</strong> ${mtSession.part2[0].items[3].text} = <strong>${mtSession.part2[0].items[3].q} (dư ${mtSession.part2[0].items[3].r})</strong>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-50 text-sm"><strong>Bài 2:</strong> ${mtSession.part2[1].explanation}</div>
-            <div class="p-4 rounded-2xl bg-slate-50 text-sm"><strong>Bài 3:</strong> ${mtSession.part2[2].explanation}</div>
-            <div class="p-4 rounded-2xl bg-slate-50 text-sm"><strong>Bài 4:</strong> ${mtSession.part2[3].explanation}</div>
-            <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 text-sm space-y-2">
-              <div><strong>Bài 5 (Sơ đồ tính ngược):</strong> ${mtSession.part2[4].explanation}</div>
-              ${mtSession.part2[4].svg}
-            </div>
+            ` : ''}
           </div>
         </div>
       `;
